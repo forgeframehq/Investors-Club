@@ -96,7 +96,7 @@ function driver(p, errs) {
   check(t.includes('RenaissanceRe') && t.includes('Arch Capital') && t.includes('Everest Group') && !t.includes('McDonald'), 'the Bermuda group shows the Bermuda bank and reinsurers only'); await shot('02-market-bermuda');
   check(await tap('All') && await tap('Apple'), 'tap a stock to peek at it'); await sleep(900); await shot('02-peek');
   t = await text();
-  check(/Today's high/.test(t) && /Company size/.test(t) && /Trade AAPL/.test(t) && (await p.$$('svg path')).length >= 2, 'the peek shows today\'s numbers, the buttons and a graph');
+  check(/Today's high/.test(t) && /Market cap/.test(t) && /Trade AAPL/.test(t) && (await p.$$('svg path')).length >= 2, 'the peek shows today\'s numbers, the buttons and a graph');
   check(await tap('Watch') && (await data()).watch.includes('AAPL') && await tap('Watching'), 'watch a stock from the peek');
   await tap('Apple');
   check(await type('Search stocks', 'disn'), 'search'); await sleep(400);
@@ -119,12 +119,12 @@ function driver(p, errs) {
   await go('/stock/AAPL'); await sleep(800); await shot('03-stock');
   t = await text();
   check(t.includes('Makes the iPhone') && /\$\d+\.\d\d/.test(t), 'stock page shows what the company does and its price');
-  check(/COMPANY SIZE/i.test(t) && /JUMPINESS/i.test(t) && /DIVIDEND/i.test(t) && /52-WEEK RANGE/i.test(t), 'markers are shown before buying');
+  check(/MARKET CAP/i.test(t) && /BETA/i.test(t) && !/JUMPINESS/i.test(t) && /DIVIDEND/i.test(t) && /52-WEEK RANGE/i.test(t), 'markers are shown before buying');
   check((await p.$$('svg path')).length >= 2, 'the price graph is drawn');
   check(/15-minute steps/.test(t), 'the graph opens on today in 15-minute steps');
   check(t.includes('Pass the lesson') && !/RSI \d/.test(t), 'the Company and Crowd meters are locked until the last lesson is passed');
   check(await tap('3M'), 'change the graph range');
-  check(await tap('Marker Company size'), 'open a marker'); await shot('04-marker-explained');
+  check(await tap('Marker Market cap'), 'open a marker'); await shot('04-marker-explained');
   check((await text()).includes('What the whole company is worth'), 'the marker is explained in plain words'); await tap('OK');
   check(await tap('Add to watchlist'), 'star the stock');
   check(await tap('Buy') && (await text()).includes('Check before you buy') && !(await text()).includes('Skip the check'), 'a buy starts with the check, which cannot be skipped at first'); await shot('05-coach');
@@ -174,7 +174,7 @@ function driver(p, errs) {
   await go('/learn'); await shot('09-learn');
   t = await text();
   check(t.includes('Learning path') && /\d of 17 lessons done/.test(t) && t.includes('UP NEXT') && t.includes('Learning streak') && t.includes('Level 1: The basics') && t.includes('Level 4: Investing well') && t.includes('Bonus: Bermuda'), 'Learn shows the path in four levels, what is next, and the learning streak');
-  check(await tap('Lesson Company size (market cap)'), 'open a lesson'); await sleep(500); await shot('10-lesson');
+  check(await tap('Lesson Market cap (company size)'), 'open a lesson'); await sleep(500); await shot('10-lesson');
   check(await tap('Skip to the quiz') && (await text()).includes('What is its market cap?'), 'any lesson can be skipped straight to its quiz');
   for (const a of [1, 2, 21]) { await tap(`Answer ${a % 10}`); await sleep(200); if (a === 2) await shot('11-quiz'); await tap((await text()).includes('See my score') ? 'See my score' : 'Next question'); }
   await sleep(600); await shot('12-lesson-done');

@@ -135,7 +135,7 @@ export const LESSONS: Lesson[] = [
     ],
   },
   {
-    id: 'cap', level: 3, title: 'Company size (market cap)', minutes: 2, icon: 'resize-outline',
+    id: 'cap', level: 3, title: 'Market cap (company size)', minutes: 2, icon: 'resize-outline',
     cards: [
       { title: 'Market cap', body: 'Share price times the number of shares gives the [market cap](cap): what the whole company is worth. One billion shares at $50 each is a $50 billion company.' },
       { title: 'A low price is not cheap', body: 'A $20 share with 10 billion shares is a $200 billion company. A $500 share with 100 million shares is a $50 billion company. Compare companies, never single share prices.' },

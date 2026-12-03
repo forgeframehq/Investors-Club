@@ -9,7 +9,7 @@ export interface MarkerView {
   term: string;
   title: string;
   value: string;
-  /** Plain-word reading of the number, e.g. "Giant" or "Jumpy". */
+  /** Plain-word reading of the number, e.g. "Giant" or "Swings more". */
   word: string;
   /** Position of the meter from 0 to 1, or null for no meter. */
   meter: number | null;
@@ -31,7 +31,7 @@ export function markerViews(m: Markers | null, q: Quote | undefined): MarkerView
   const out: MarkerView[] = [];
   if (m.cap !== undefined && m.cap > 0) {
     const s = size(m.cap);
-    out.push({ id: 'cap', term: 'cap', title: 'Company size', value: s.text, word: s.word, meter: s.meter, tone: 'neutral', hint: 'What the whole company is worth.' });
+    out.push({ id: 'cap', term: 'cap', title: 'Market cap', value: s.text, word: s.word, meter: s.meter, tone: 'neutral', hint: 'Market cap: what the whole company is worth.' });
   }
   if (m.pe !== undefined && m.pe > 0) {
     out.push({ id: 'pe', term: 'pe', title: 'Price-to-earnings', value: m.pe.toFixed(1), word: m.pe < 15 ? 'Low' : m.pe <= 30 ? 'Middle' : 'High', meter: clamp(m.pe / 60), tone: 'neutral', hint: `Buyers pay $${m.pe.toFixed(0)} for each $1 of yearly profit.` });
@@ -41,7 +41,7 @@ export function markerViews(m: Markers | null, q: Quote | undefined): MarkerView
   const div = m.div ?? 0;
   out.push({ id: 'div', term: 'dividend', title: 'Dividend', value: div > 0 ? `${div.toFixed(2)}% a year` : 'None', word: div <= 0 ? 'No payout' : div < 2 ? 'Small payout' : 'Steady payout', meter: div > 0 ? clamp(div / 6) : null, tone: 'neutral', hint: div > 0 ? `About ${money(div)} a year for every $100 of shares.` : 'This company keeps its profits to grow instead of paying owners.' });
   if (m.beta !== undefined) {
-    out.push({ id: 'beta', term: 'beta', title: 'Jumpiness', value: m.beta.toFixed(2), word: m.beta < 0.8 ? 'Calm' : m.beta <= 1.3 ? 'Average' : 'Jumpy', meter: clamp(m.beta / 2.5), tone: 'neutral', hint: 'How much the price swings compared with the whole market (1.00).' });
+    out.push({ id: 'beta', term: 'beta', title: 'Beta', value: m.beta.toFixed(2), word: m.beta < 0.8 ? 'Swings less' : m.beta <= 1.3 ? 'Like the market' : 'Swings more', meter: clamp(m.beta / 2.5), tone: 'neutral', hint: 'Beta: how much the price swings compared with the whole market (1.00). It is a measure of volatility.' });
   }
   if (m.hi !== undefined && m.lo !== undefined && m.hi > m.lo) {
     const at = q ? clamp((q.price - m.lo) / (m.hi - m.lo)) : null;

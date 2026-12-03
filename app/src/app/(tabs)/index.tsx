@@ -92,7 +92,7 @@ function Peek({ symbol, onTrade }: { symbol: string; onTrade: () => void }) {
         <Fact title="Today's open" value={dollars(q?.open)} align="flex-end" />
       </Row>
       <Row>
-        <Fact title="Company size" value={size(markers[symbol]?.cap)} />
+        <Fact title="Market cap" value={size(markers[symbol]?.cap)} />
         <Fact title="Group" value={stock(symbol).sector} align="center" />
         <Fact title="Yesterday" value={dollars(q?.prev)} align="flex-end" />
       </Row>

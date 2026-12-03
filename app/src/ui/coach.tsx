@@ -30,8 +30,8 @@ function checks(symbol: string, m: Markers | null): Check[] {
     const big = m.cap >= 10_000;
     const text = m.cap >= 1_000_000 ? `$${(m.cap / 1_000_000).toFixed(2)} trillion` : m.cap >= 1000 ? `$${Math.round(m.cap / 1000)} billion` : `$${Math.round(m.cap)} million`;
     out.push({
-      title: 'Company size', fact: `${name} is worth ${text}. That makes it a ${m.cap >= 200_000 ? 'giant' : big ? 'large' : m.cap >= 2000 ? 'medium' : 'small'} company.`,
-      q: big ? 'Prices of big companies are usually...' : 'Smaller companies can grow faster, but usually carry...', options: big ? ['Steadier', 'Jumpier'] : ['More risk', 'Less risk'], answer: 0,
+      title: 'Market cap', fact: `${name} is worth ${text}. That makes it a ${m.cap >= 200_000 ? 'giant' : big ? 'large' : m.cap >= 2000 ? 'medium' : 'small'} company.`,
+      q: big ? 'Prices of big companies are usually...' : 'Smaller companies can grow faster, but usually carry...', options: big ? ['Steadier', 'More volatile'] : ['More risk', 'Less risk'], answer: 0,
       why: big ? 'Big companies tend to be steadier. They can still fall.' : 'Smaller companies can grow fast, and fall fast too.',
     });
     if (m.pe && m.pe > 0) {
@@ -46,7 +46,7 @@ function checks(symbol: string, m: Markers | null): Check[] {
   }
   if (m?.beta !== undefined) {
     out.push({
-      title: 'Jumpiness', fact: `Jumpiness is ${m.beta.toFixed(2)}. The whole market is 1.00.`,
+      title: 'Beta (volatility)', fact: `Its beta is ${m.beta.toFixed(2)}. The whole market is 1.00.`,
       q: 'Compared with the whole market, this price swings...', options: ['Less', 'About the same', 'More'], answer: m.beta < 0.8 ? 0 : m.beta <= 1.3 ? 1 : 2,
       why: m.beta > 1.3 ? 'More. Expect bigger ups and bigger downs.' : m.beta < 0.8 ? 'Less. A calmer ride than most.' : 'About the same as the market.',
     });

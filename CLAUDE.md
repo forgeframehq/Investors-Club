@@ -62,6 +62,8 @@ cd ../tests && ./run-e2e.sh                                        # drives the 
 - **Students cannot reset or start over.** A student in a class has Settings → Sign out (for shared tablets).
   The only full reset is "Reset this device" on `/teacher`, which is also how Sudhi tests from fresh.
 - **No `Alert.alert`.** Use the promise-based dialogs in `src/ui/overlay.tsx`; they also work in the browser test.
+- **Use the finance term people can look up**, with the plain meaning beside it: "Beta", "Market cap", "P/E". A
+  client could not find "Jumpiness" anywhere but in this app.
 - **"Level" means a group of lessons; the ladder (Rookie to Tycoon) is "Rank".** Do not mix the two words.
 - **Plain words in the interface.** Lessons are pitched at ages 12 to 14: proper terms, each explained once, and
   real companies as examples (Sudhi found a lemonade-stand story too childish). Badges and levels reward learning and spreading
